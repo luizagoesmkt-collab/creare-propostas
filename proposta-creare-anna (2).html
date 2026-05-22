@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Creare</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --preto: #0d0d0d;
+    --bege: #e8e0d0;
+    --bege-claro: #f5f0e8;
+    --dourado: #c9a96e;
+    --dourado-escuro: #a07840;
+    --cinza: #6b6560;
+    --branco: #faf8f4;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--branco);
+    color: var(--preto);
+    min-height: 100vh;
+  }
+
+  /* CAPA */
+  .capa {
+    background: var(--preto);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .capa::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .capa::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; left: 48px;
+    right: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--dourado), transparent);
+  }
+
+  .capa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--bege);
+    text-transform: uppercase;
+  }
+
+  .logo span {
+    color: var(--dourado);
+  }
+
+  .capa-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    border: 1px solid #2a2a2a;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+
+  .capa-centro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 0 40px;
+  }
+
+  .capa-label {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 24px;
+  }
+
+  .capa-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--branco);
+    letter-spacing: -0.01em;
+  }
+
+  .capa-titulo em {
+    font-style: italic;
+    color: var(--dourado);
+  }
+
+  .capa-subtitulo {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cinza);
+    margin-top: 32px;
+    letter-spacing: 0.05em;
+    max-width: 380px;
+    line-height: 1.7;
+  }
+
+  .capa-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 32px;
+  }
+
+  .capa-cliente {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cinza);
+  }
+
+  .capa-cliente strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    color: var(--bege);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .capa-data {
+    font-size: 11px;
+    color: var(--cinza);
+    text-align: right;
+    letter-spacing: 0.1em;
+  }
+
+  /* CORPO */
+  .pagina {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 48px;
+  }
+
+  .secao-label {
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 16px;
+  }
+
+  .secao-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+
+  .secao-titulo em {
+    font-style: italic;
+    color: var(--dourado-escuro);
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #3a3530;
+    margin-bottom: 16px;
+  }
+
+  .divisor {
+    height: 1px;
+    background: linear-gradient(90deg, var(--dourado), transparent);
+    margin: 56px 0;
+    opacity: 0.5;
+  }
+
+  /* ESCOPO */
+  .escopo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .escopo-item {
+    background: var(--bege-claro);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-left: 3px solid var(--dourado);
+    padding: 24px;
+    border-radius: 2px;
+  }
+
+  .escopo-numero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.3);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .escopo-nome {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--preto);
+    margin-bottom: 8px;
+  }
+
+  .escopo-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* INVESTIMENTO */
+  .investimento-box {
+    background: var(--preto);
+    border-radius: 4px;
+    padding: 48px;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .investimento-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--dourado), transparent);
+  }
+
+  .investimento-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 12px;
+  }
+
+  .investimento-valor {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--branco);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .investimento-valor span {
+    font-size: 28px;
+    color: var(--dourado);
+    vertical-align: top;
+    margin-top: 12px;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .investimento-periodo {
+    font-size: 12px;
+    color: var(--cinza);
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .investimento-detalhe {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid #2a2a2a;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .detalhe-item {}
+
+  .detalhe-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 6px;
+  }
+
+  .detalhe-valor {
+    font-size: 13px;
+    color: var(--bege);
+    font-weight: 300;
+  }
+
+  /* CONDIÇÕES */
+  .condicoes-wrapper {
+    background: #1a1814;
+    border-radius: 4px;
+    padding: 8px 36px;
+    margin-top: 32px;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .condicoes-lista {
+    list-style: none;
+    margin-top: 0;
+  }
+
+  .condicoes-lista li {
+    display: flex;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    font-size: 13px;
+    font-weight: 300;
+    color: #e8e0d0;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .condicoes-lista li:last-child {
+    border-bottom: none;
+  }
+
+  .condicoes-lista li strong {
+    color: var(--dourado);
+    font-weight: 500;
+  }
+
+  /* RODAPE */
+  .rodape {
+    background: var(--preto);
+    padding: 56px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .rodape-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--bege);
+    text-transform: uppercase;
+  }
+
+  .rodape-logo span { color: var(--dourado); }
+
+  .rodape-contato {
+    text-align: right;
+  }
+
+  .rodape-contato p {
+    font-size: 11px;
+    color: var(--cinza);
+    margin: 0;
+    line-height: 1.8;
+  }
+
+  .rodape-contato strong {
+    color: var(--bege);
+    font-weight: 400;
+  }
+
+  /* ASSINATURA */
+  .assinatura {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,169,110,0.15);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .assinatura-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .assinatura-linha {
+    height: 1px;
+    background: var(--preto);
+    margin-bottom: 10px;
+  }
+
+  .assinatura-nome {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .assinatura-cargo {
+    font-size: 11px;
+    color: var(--cinza);
+    font-weight: 300;
+  }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .capa { min-height: 100vh; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="capa">
+  <div class="capa-header">
+    <div class="logo">Cre<span>are</span></div>
+    <div class="capa-tag">Proposta Comercial</div>
+  </div>
+
+  <div class="capa-centro">
+    <div class="capa-label">Produção Audiovisual · Porto Seguro</div>
+    <h1 class="capa-titulo">
+      Captação<br>
+      de <em>Imagens</em><br>
+      & Drone
+    </h1>
+    <p class="capa-subtitulo">
+      Serviço mensal contínuo de captação audiovisual para conteúdo digital, com foco em obras e paisagens de Porto Seguro.
+    </p>
+  </div>
+
+  <div class="capa-rodape">
+    <div class="capa-cliente">
+      Preparado para
+      <strong>Anna Tomazzia</strong>
+    </div>
+    <div class="capa-data">
+      Maio · 2026
+    </div>
+  </div>
+</div>
+
+<!-- CORPO -->
+<div class="pagina">
+
+  <!-- CONTEXTO -->
+  <div class="secao-label">01 · Contexto</div>
+  <h2 class="secao-titulo">O que <em>entendemos</em><br>da sua necessidade</h2>
+  <div style="background: #1a1814; border-radius: 4px; padding: 32px 36px; border: 1px solid rgba(201,169,110,0.15); margin-bottom: 0;">
+  <p style="color: var(--bege); margin-bottom: 14px;">
+    Você busca um serviço de captação recorrente de imagens e vídeos em Porto Seguro, com foco em registrar obras como o Infinity e as paisagens da cidade, para alimentar sua estratégia de conteúdo digital com material de qualidade, de forma consistente e sem a burocracia de contratar produção avulsa a cada demanda.
+  </p>
+  <p style="color: var(--bege); margin-bottom: 0;">
+    O escopo é captação: entregamos os arquivos brutos em alta resolução, organizados e prontos para uso pela sua equipe de conteúdo.
+  </p>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- ESCOPO -->
+  <div class="secao-label">02 · O que está incluído</div>
+  <h2 class="secao-titulo">Escopo do <em>serviço</em></h2>
+
+  <div class="escopo-grid">
+    <div class="escopo-item">
+      <div class="escopo-numero">01</div>
+      <div class="escopo-nome">Captação de Fotos</div>
+      <p class="escopo-desc">Imagens em alta resolução do interior das obras e paisagens urbanas de Porto Seguro.</p>
+    </div>
+    <div class="escopo-item">
+      <div class="escopo-numero">02</div>
+      <div class="escopo-nome">Captação com Drone</div>
+      <p class="escopo-desc">Imagens aéreas de alta qualidade para perspectivas que valorizam empreendimentos e a cidade.</p>
+    </div>
+    <div class="escopo-item">
+      <div class="escopo-numero">03</div>
+      <div class="escopo-nome">Vídeo Ambiente</div>
+      <p class="escopo-desc">Captação cinematográfica de 1 min em ambiente, sem roteiro. Gravado em LOG para máxima fidelidade de cor. Arquivo bruto para edição interna.</p>
+    </div>
+    <div class="escopo-item">
+      <div class="escopo-numero">04</div>
+      <div class="escopo-nome">Vídeo com Pessoa</div>
+      <p class="escopo-desc">Captação de 1 min com falas. Roteiro incluso. Gravado em LOG com qualidade cinematográfica. Arquivo bruto para edição interna.</p>
+    </div>
+  </div>
+
+  <!-- EQUIPAMENTOS -->
+  <div style="margin-top: 32px; background: var(--bege-claro); border: 1px solid rgba(201,169,110,0.2); border-radius: 4px; padding: 32px 36px;">
+    <div class="secao-label" style="margin-bottom: 20px;">Equipamentos & Tecnologia</div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;">
+      <div>
+        <div style="font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px;">Câmera</div>
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">iPhone 16 Pro Max</div>
+        <div style="font-size: 11px; color: var(--cinza); line-height: 1.6; font-weight: 300;">Sensor Pro de 48MP · câmera principal com qualidade cinematográfica nativa</div>
+      </div>
+      <div>
+        <div style="font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px;">Software</div>
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">Kino · Blackmagic Camera</div>
+        <div style="font-size: 11px; color: var(--cinza); line-height: 1.6; font-weight: 300;">Apps profissionais de captura com controle manual total de exposição e cor</div>
+      </div>
+      <div>
+        <div style="font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px;">Formato</div>
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">LOG disponível</div>
+        <div style="font-size: 11px; color: var(--cinza); line-height: 1.6; font-weight: 300;">Captação em perfil LOG a pedido, com máxima latitude de cor para gradação profissional em pós-produção.</div>
+      </div>
+      <div>
+        <div style="font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px;">Drone</div>
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">DJI Mini 5 Pro</div>
+        <div style="font-size: 11px; color: var(--cinza); line-height: 1.6; font-weight: 300;">Drone compacto com câmera profissional, estabilização avançada e captação aérea em alta resolução</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- INVESTIMENTO -->
+  <div class="secao-label">03 · Investimento</div>
+  <h2 class="secao-titulo">Contrato <em>mensal</em></h2>
+
+  <div class="investimento-box">
+    <div class="investimento-label">Valor mensal fixo</div>
+    <div class="investimento-valor">
+      <span>R$</span>1.600
+    </div>
+    <div class="investimento-periodo">por mês · contrato mínimo de 3 meses</div>
+
+    <div class="investimento-detalhe">
+      <div class="detalhe-item">
+        <div class="detalhe-label">Sessões por mês</div>
+        <div class="detalhe-valor">2 sessões completas</div>
+      </div>
+      <div class="detalhe-item">
+        <div class="detalhe-label">Entrega</div>
+        <div class="detalhe-valor">Até 3 dias úteis</div>
+      </div>
+      <div class="detalhe-item">
+        <div class="detalhe-label">Formato</div>
+        <div class="detalhe-valor">Google Drive / WeTransfer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divisor"></div>
+
+  <!-- CONDIÇÕES -->
+  <div class="secao-label">04 · Condições</div>
+  <h2 class="secao-titulo">O que você <em>precisa saber</em></h2>
+
+  <div class="condicoes-wrapper">
+  <ul class="condicoes-lista">
+    <li>O serviço é exclusivamente de <strong>captação</strong>: os arquivos são entregues brutos, sem edição, tratamento ou legenda. A edição e publicação ficam a cargo da sua equipe.</li>
+    <li>Cada sessão contempla fotos, drone e/ou vídeo, conforme a demanda agendada com antecedência mínima de <strong>48 horas</strong>.</li>
+    <li>O contrato mínimo é de <strong>3 meses</strong>. Após esse período, pode ser renovado ou ajustado conforme necessidade.</li>
+    <li>O pagamento é realizado <strong>até o dia 5 de cada mês</strong>, antecipado ao mês vigente.</li>
+    <li>Sessões não utilizadas no mês <strong>não são acumuladas</strong> para o mês seguinte.</li>
+    <li>Deslocamentos fora de Porto Seguro serão cotados separadamente.</li>
+  </ul>
+  </div>
+
+  <!-- ASSINATURA -->
+  <div class="assinatura">
+    <div class="assinatura-bloco">
+      <div class="assinatura-linha"></div>
+      <div class="assinatura-nome">Luiza Góes</div>
+      <div class="assinatura-cargo">Creare · Produção Audiovisual</div>
+    </div>
+    <div class="assinatura-bloco">
+      <div class="assinatura-linha"></div>
+      <div class="assinatura-nome">Anna Tomazzia</div>
+      <div class="assinatura-cargo">Contratante · Aprovação</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RODAPÉ -->
+<div class="rodape">
+  <div class="rodape-logo">Cre<span>are</span></div>
+  <div class="rodape-contato">
+    <p><strong>Luiza Góes</strong></p>
+    <p>Porto Seguro · Bahia</p>
+    <p>creare@luizagoes.com.br</p>
+  </div>
+</div>
+
+</body>
+</html>
