@@ -52,6 +52,12 @@ export const WEEKDAYS: { key: string; label: string }[] = [
   { key: "dom", label: "Domingo" },
 ];
 
+export const PERIOD_LABELS: Record<"manha" | "tarde" | "noite", string> = {
+  manha: "Manhã",
+  tarde: "Tarde",
+  noite: "Noite",
+};
+
 export function priceLabel(level: number | null): string {
   if (!level) return "";
   return "$".repeat(Math.min(level, 4));

@@ -26,7 +26,18 @@ export type Moment = "cafe_da_manha" | "por_do_sol" | "balada" | "familia";
 
 export type MediaKind = "photo" | "video";
 
-export type AnalyticsEventType = "view" | "save" | "route_request" | "share";
+export type AnalyticsEventType =
+  | "view"
+  | "save"
+  | "route_request"
+  | "share"
+  | "itinerary_add";
+
+export type EstablishmentPlan = "free" | "premium";
+
+export type ItineraryPeriod = "manha" | "tarde" | "noite";
+
+export type SponsoredSlot = "feed_top" | "category_strip";
 
 export interface Profile {
   id: string;
@@ -55,6 +66,7 @@ export interface Establishment {
   cover_url: string | null;
   is_active: boolean;
   verified: boolean;
+  plan: EstablishmentPlan;
   created_at: string;
   updated_at: string;
 }
@@ -109,10 +121,75 @@ export interface RankedEstablishment extends Establishment {
   ranking_scores: RankingScore | null;
 }
 
+export interface Itinerary {
+  id: string;
+  tourist_id: string;
+  name: string;
+  created_at: string;
+}
+
+export interface ItineraryItem {
+  id: string;
+  itinerary_id: string;
+  establishment_id: string;
+  day: number;
+  note: string | null;
+  position: number;
+  period: ItineraryPeriod;
+}
+
+export interface ItineraryItemWithEstablishment extends ItineraryItem {
+  establishment: RankedEstablishment | null;
+}
+
+export interface SponsoredPlacement {
+  id: string;
+  establishment_id: string;
+  slot: SponsoredSlot;
+  is_active: boolean;
+  starts_at: string;
+  ends_at: string | null;
+  created_at: string;
+}
+
 export interface DashboardMetrics {
   views: number;
   saves: number;
   routeRequests: number;
+  itineraryAdds: number;
+}
+
+/** Ponto da serie temporal do painel premium (contagens por dia). */
+export interface DailyMetricPoint {
+  date: string;
+  views: number;
+  saves: number;
+  routeRequests: number;
+  itineraryAdds: number;
+}
+
+/** Mensagem persistida do concierge. */
+export interface AiMessage {
+  id: string;
+  conversation_id: string;
+  role: "user" | "assistant";
+  content: string;
+  created_at: string;
+}
+
+/** Cartao de recomendacao devolvido pelo concierge (sempre vindo do banco). */
+export interface ConciergeCard {
+  id: string;
+  slug: string;
+  name: string;
+  category: EstablishmentCategory;
+  region: Region;
+  cover_url: string | null;
+  rating_avg: number;
+  review_count: number;
+  lat: number | null;
+  lng: number | null;
+  address: string | null;
 }
 
 /** Retorno padrao de server actions: erro legivel para o usuario ou sucesso. */
