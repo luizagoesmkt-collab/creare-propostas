@@ -8,6 +8,8 @@ import {
 } from "@/lib/constants";
 import type { EstablishmentCategory, Moment, Region } from "@/lib/types";
 import { listRanked } from "@/domains/establishments/queries";
+import { getActiveSponsored } from "@/domains/sponsored/queries";
+import { SponsoredCard } from "@/domains/sponsored/components/SponsoredCard";
 import { FilterChips } from "@/domains/establishments/components/FilterChips";
 import { RankingRow } from "@/domains/ranking/components/RankingRow";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -36,7 +38,17 @@ export default async function HomePage({
     | Moment
     | undefined;
 
-  const { data: ranked, error } = await listRanked({ category, region, moment });
+  const [{ data: ranked, error }, categoryStrip] = await Promise.all([
+    listRanked({ category, region, moment }),
+    // Faixa patrocinada dentro da categoria: aparece apenas com um filtro de
+    // categoria ativo, sempre rotulada, e NUNCA altera a ordem do ranking.
+    category
+      ? getActiveSponsored("category_strip")
+      : Promise.resolve([]),
+  ]);
+  const strip = categoryStrip.filter(
+    (placement) => placement.establishment?.category === category,
+  );
 
   const currentParams = {
     categoria: params.categoria,
@@ -81,6 +93,13 @@ export default async function HomePage({
       </div>
 
       <section className="space-y-2.5 px-4 py-3">
+        {strip.map(
+          (placement) =>
+            placement.establishment && (
+              <SponsoredCard key={placement.id} e={placement.establishment} />
+            ),
+        )}
+
         {error && <ErrorText>{error}</ErrorText>}
 
         {!error && ranked.length === 0 && (

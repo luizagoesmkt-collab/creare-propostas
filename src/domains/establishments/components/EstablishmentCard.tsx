@@ -22,7 +22,7 @@ export function EstablishmentCard({ e }: { e: RankedEstablishment }) {
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 pt-10">
           <div className="flex items-center gap-2">
             <h3 className="truncate text-lg font-bold text-white">{e.name}</h3>
-            {e.verified && <VerifiedBadge />}
+            {(e.verified || e.plan === "premium") && <VerifiedBadge />}
           </div>
           <p className="text-xs text-white/80">
             {CATEGORY_LABELS_SINGULAR[e.category]} · {REGION_LABELS[e.region]}

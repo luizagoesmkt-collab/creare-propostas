@@ -44,7 +44,7 @@ export function RankingRow({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <p className="truncate font-bold text-sand">{e.name}</p>
-          {e.verified && <VerifiedBadge />}
+          {(e.verified || e.plan === "premium") && <VerifiedBadge />}
         </div>
         <p className="truncate text-xs text-sand-dim">
           {CATEGORY_LABELS_SINGULAR[e.category]} · {REGION_LABELS[e.region]}

@@ -25,6 +25,7 @@ Em [supabase.com](https://supabase.com), crie um projeto e rode as migrações n
 2. `supabase/migrations/0002_functions.sql`
 3. `supabase/migrations/0003_rls.sql`
 4. `supabase/migrations/0004_storage.sql`
+5. `supabase/migrations/0005_phase2.sql`
 
 (Com a CLI do Supabase: `supabase db push` também funciona.)
 
@@ -37,6 +38,8 @@ Para desenvolvimento, desative a confirmação de e-mail em Authentication > Pro
 ```bash
 cp .env.example .env.local
 # preencha NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY
+# e ANTHROPIC_API_KEY para o concierge de IA (opcional: sem ela o app
+# funciona e o concierge exibe aviso de indisponibilidade)
 ```
 
 ### 3. Instale e rode
@@ -88,7 +91,13 @@ src/
 
 **Fase 1 (MVP) concluída**: autenticação por papel, vitrine completa, feed de descoberta, avaliações reais, ranking dinâmico e painel com métricas.
 
-Próximas fases (não construídas ainda):
+**Fase 2 concluída**:
 
-- **Fase 2**: agente concierge com IA (API da Anthropic, grounded no banco, nunca recomenda por patrocínio), roteiros pessoais, vitrine premium e destaque patrocinado sempre sinalizado.
+- **Concierge de IA 24h** (`/concierge`): agente com tool use da API da Anthropic (`claude-opus-4-8`). O modelo nunca responde de cabeça: as ferramentas (`buscar_estabelecimentos`, `detalhes_estabelecimento`, `melhores_avaliados`, `montar_roteiro`) executam queries reais no Supabase, sempre filtrando por ativos, e só então o texto é redigido. As ferramentas não expõem plano nem patrocínio ao modelo, então a recomendação é incorruptível por construção. Filtro "aberto agora" com fuso America/Bahia (horários ilegíveis viram "confira o horário", nunca invenção). Limites de custo: 40 mensagens por usuário por dia, 30 turnos por conversa, 6 iterações de ferramenta por resposta. A chave da API vive só no servidor (`src/app/api/concierge/route.ts`).
+- **Salvar e montar roteiro** (`/roteiro`): roteiros com períodos (manhã, tarde, noite), ordenação e itens a partir dos salvos. O concierge pode criar roteiros quando o usuário aceita, apenas com ids vindos das consultas reais. Entradas em roteiro geram `analytics_events` agregados para o painel (nunca dados individuais do turista).
+- **Vitrine premium**: campo `plan` (free | premium) alterável apenas pela plataforma (trigger). Premium ganha vídeo em destaque no topo do perfil, prioridade de exibição no feed Explorar (nunca no ranking da home), selo de verificado e gráfico de evolução de 30 dias no painel. Premium melhora exposição, nunca nota.
+- **Destaque patrocinado**: `sponsored_placements` (escrita só por admin) com slots `feed_top` e `category_strip`, sempre rotulados "Patrocinado". Sistema separado por completo do ranking e do concierge.
+
+Próxima fase (não construída):
+
 - **Fase 3**: hospedagens com afiliação, gamificação do ranking, notificações.

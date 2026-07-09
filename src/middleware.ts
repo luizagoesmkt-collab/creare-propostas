@@ -31,7 +31,10 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const needsAuth = path.startsWith("/painel") || path.startsWith("/salvos");
+  const needsAuth =
+    path.startsWith("/painel") ||
+    path.startsWith("/salvos") ||
+    path.startsWith("/roteiro");
 
   if (needsAuth && !user) {
     const url = request.nextUrl.clone();

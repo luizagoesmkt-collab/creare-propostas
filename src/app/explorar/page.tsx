@@ -7,6 +7,8 @@ import {
 } from "@/lib/constants";
 import type { EstablishmentCategory, Region } from "@/lib/types";
 import { listRanked } from "@/domains/establishments/queries";
+import { getActiveSponsored } from "@/domains/sponsored/queries";
+import { SponsoredCard } from "@/domains/sponsored/components/SponsoredCard";
 import { FilterChips } from "@/domains/establishments/components/FilterChips";
 import { EstablishmentCard } from "@/domains/establishments/components/EstablishmentCard";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -29,7 +31,17 @@ export default async function ExplorePage({
     | undefined;
   const region = REGIONS.find((r) => r === params.regiao) as Region | undefined;
 
-  const { data, error } = await listRanked({ category, region });
+  const [{ data: ranked, error }, sponsored] = await Promise.all([
+    listRanked({ category, region }),
+    getActiveSponsored("feed_top"),
+  ]);
+
+  // Prioridade premium: vale so para a ORDEM DE EXIBICAO da vitrine no feed.
+  // A nota e o ranking da home continuam 100% pelas avaliacoes reais.
+  const data = [
+    ...ranked.filter((e) => e.plan === "premium"),
+    ...ranked.filter((e) => e.plan !== "premium"),
+  ];
 
   const currentParams = { categoria: params.categoria, regiao: params.regiao };
 
@@ -55,6 +67,20 @@ export default async function ExplorePage({
       </div>
 
       <section className="space-y-4 px-4 py-3">
+        {sponsored.length > 0 && (
+          <div className="space-y-2">
+            {sponsored.map(
+              (placement) =>
+                placement.establishment && (
+                  <SponsoredCard
+                    key={placement.id}
+                    e={placement.establishment}
+                  />
+                ),
+            )}
+          </div>
+        )}
+
         {error && <ErrorText>{error}</ErrorText>}
 
         {!error && data.length === 0 && (

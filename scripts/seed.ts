@@ -208,6 +208,26 @@ async function main() {
     }
   }
 
+  console.log("Configurando Fase 2 (premium e patrocinado)...");
+  // Dois estabelecimentos premium (feito pela plataforma, nunca pelo owner)
+  await admin
+    .from("establishments")
+    .update({ plan: "premium" })
+    .in("slug", ["moqueca-da-vila", "sunset-taperapuan"]);
+
+  // Um destaque patrocinado de exemplo, sempre sinalizado na interface
+  const { data: sponsoredTarget } = await admin
+    .from("establishments")
+    .select("id")
+    .eq("slug", "toa-toa-night")
+    .single();
+  if (sponsoredTarget) {
+    await admin.from("sponsored_placements").insert([
+      { establishment_id: sponsoredTarget.id, slot: "feed_top" },
+      { establishment_id: sponsoredTarget.id, slot: "category_strip" },
+    ]);
+  }
+
   console.log("Fechando as posições do ranking...");
   await admin.rpc("refresh_ranking_positions");
 

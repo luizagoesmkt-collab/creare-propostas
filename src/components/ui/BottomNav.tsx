@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/", label: "Ranking", icon: TrophyIcon },
   { href: "/explorar", label: "Explorar", icon: CompassIcon },
-  { href: "/salvos", label: "Salvos", icon: BookmarkIcon },
+  { href: "/concierge", label: "Concierge", icon: ChatIcon },
+  { href: "/roteiro", label: "Roteiro", icon: RouteIcon },
   { href: "/painel", label: "Painel", icon: UserIcon },
 ];
 
@@ -56,10 +57,21 @@ function CompassIcon() {
   );
 }
 
-function BookmarkIcon() {
+function ChatIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M6 4h12v17l-6-4-6 4V4Z" />
+      <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" />
+      <path d="M9 11h6" />
+    </svg>
+  );
+}
+
+function RouteIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="6" cy="19" r="2.5" />
+      <circle cx="18" cy="5" r="2.5" />
+      <path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" />
     </svg>
   );
 }

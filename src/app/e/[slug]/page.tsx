@@ -44,15 +44,30 @@ export default async function EstablishmentPage({
   void logEvent(establishment.id, "view");
 
   const score = establishment.ranking_scores;
+  const featuredVideo = establishment.media.find((m) => m.kind === "video");
 
   return (
     <main>
       <TopBar title={establishment.name} backHref="/" />
 
-      {/* Capa */}
-      <div className="relative aspect-[4/3] w-full bg-night-soft">
-        <CoverImage url={establishment.cover_url} name={establishment.name} />
-      </div>
+      {/* Capa. Premium com video: o video vertical vira o destaque do topo. */}
+      {establishment.plan === "premium" && featuredVideo ? (
+        <div className="relative mx-auto aspect-[9/16] max-h-[70dvh] w-full bg-night-soft">
+          <video
+            src={featuredVideo.url}
+            className="h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+          />
+        </div>
+      ) : (
+        <div className="relative aspect-[4/3] w-full bg-night-soft">
+          <CoverImage url={establishment.cover_url} name={establishment.name} />
+        </div>
+      )}
 
       {/* Cabecalho: identidade (vitrine) + nota (reputacao, nunca editavel pelo owner) */}
       <section className="space-y-3 px-4 py-4">
@@ -62,7 +77,7 @@ export default async function EstablishmentPage({
               <h1 className="text-xl font-black text-sand">
                 {establishment.name}
               </h1>
-              {establishment.verified && <VerifiedBadge />}
+              {(establishment.verified || establishment.plan === "premium") && <VerifiedBadge />}
             </div>
             <p className="text-sm text-sand-dim">
               {CATEGORY_LABELS_SINGULAR[establishment.category]} ·{" "}

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSessionProfile } from "@/domains/auth/actions";
 import { getMine } from "@/domains/establishments/queries";
-import { getDashboardMetrics } from "@/domains/analytics/actions";
+import { getDailySeries, getDashboardMetrics } from "@/domains/analytics/actions";
+import { MetricsChart } from "@/domains/analytics/components/MetricsChart";
 import { createClient } from "@/lib/supabase/server";
 import type { RankingScore } from "@/lib/types";
 import { TopBar } from "@/components/ui/TopBar";
@@ -70,13 +71,15 @@ export default async function DashboardPage() {
   }
 
   const supabase = await createClient();
-  const [metrics, { data: scoreRow }] = await Promise.all([
+  const isPremium = establishment.plan === "premium";
+  const [metrics, { data: scoreRow }, series] = await Promise.all([
     getDashboardMetrics(establishment.id),
     supabase
       .from("ranking_scores")
       .select("*")
       .eq("establishment_id", establishment.id)
       .maybeSingle(),
+    isPremium ? getDailySeries(establishment.id) : Promise.resolve(null),
   ]);
   const score = scoreRow as RankingScore | null;
 
@@ -84,21 +87,58 @@ export default async function DashboardPage() {
     <main>
       <TopBar title="Painel" action={<SignOutButton />} />
       <div className="space-y-5 px-4 py-4">
-        <div>
-          <h2 className="text-lg font-black text-sand">{establishment.name}</h2>
-          <p className="text-xs text-sand-dim">
-            {establishment.is_active
-              ? "Perfil ativo e visível no guia"
-              : "Perfil pausado (invisível para turistas)"}
-          </p>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-black text-sand">{establishment.name}</h2>
+            <p className="text-xs text-sand-dim">
+              {establishment.is_active
+                ? "Perfil ativo e visível no guia"
+                : "Perfil pausado (invisível para turistas)"}
+            </p>
+          </div>
+          <span
+            className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+              isPremium
+                ? "bg-sand text-night"
+                : "border border-night-line text-sand-dim"
+            }`}
+          >
+            {isPremium ? "Premium" : "Plano gratuito"}
+          </span>
         </div>
 
         {/* Metricas de alcance da vitrine */}
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <MetricCard label="Visualizações" value={metrics.views} />
           <MetricCard label="Salvamentos" value={metrics.saves} />
           <MetricCard label="Pedidos de rota" value={metrics.routeRequests} />
+          <MetricCard label="Entradas em roteiro" value={metrics.itineraryAdds} />
         </div>
+
+        {/* Painel avançado: exclusivo premium. Melhora exposição e dados,
+            nunca a nota: a reputação continua 100% dos turistas. */}
+        {isPremium && series ? (
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-sand-dim">
+              Evolução (painel premium)
+            </h3>
+            <MetricsChart series={series} />
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-night-line p-4">
+            <p className="text-sm font-bold text-sand">
+              Vitrine premium: mais destaque, mais dados
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-sand-dim">
+              Vídeo em destaque no topo do perfil, prioridade de exibição na sua
+              categoria, selo de verificado e gráfico de evolução de
+              visualizações, salvamentos, rotas e roteiros. O premium melhora a
+              exposição da sua vitrine, nunca a sua nota: a avaliação continua
+              sendo 100% dos turistas. Fale com a equipe Partiu Bahia para
+              ativar.
+            </p>
+          </div>
+        )}
 
         {/* Reputacao: somente leitura para o owner, calculada pelo sistema */}
         <div className="rounded-2xl border border-night-line bg-night-card p-4">
